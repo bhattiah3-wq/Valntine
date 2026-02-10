@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    #hint {
+        color: white;
+        font-size: 20px;
+        margin-bottom: 20px;
+        animation: blink 1.2s infinite;
+        text-align: center;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    .btn {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.2s;
+    }
+
+    #noBtn {
+        background-color: #ff4d4d;
+        color: white;
+        left: 45%;
+        top: 55%;
+    }
+
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+        left: 55%;
+        top: 55%;
+    }
+
+    #message {
+        display: none;
+        font-size: 28px;
+        color: white;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💕</h1>
+<div id="hint">Choose wisely 😏</div>
+
+<button id="noBtn" class="btn">No</button>
+<button id="yesBtn" class="btn">Yes</button>
+
+<div id="message">
+    Yes I knew it baby 😘 you will choose yes, my little snow bunny, While everyone else is exchanging chocolates and cheap roses, I’ll be spreading your thighs instead...licking your sweet pussy until you’re begging for my cock. I want to fuck you slow and deep against the mattress, watching your boobs bounce with every thrust, your nails leaving scratches down my back as you whimper *MORE DADDY FUCK ME MORE*. And when I finally let you cum? I’m not stopping. I’ll flip you onto your knees and take you from behind, pounding into you until your legs shake and your moans turn broken. You’ll be dripping by the time I fill you up...marking you as mine. I'll fuck you till your body smell like me. And after? I’ll pull you against my chest, kissing your sweaty skin as I whisper all the filthy things I still want to do to you. It's just the beginning my sweet little princess.<br>
+    I love you sooo much ❤️
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const hint = document.getElementById("hint");
+    const message = document.getElementById("message");
+
+    let yesCanMove = true;
+    let chaseCount = 0;
+
+    function moveButton(btn) {
+        const x = Math.random() * (window.innerWidth - 140);
+        const y = Math.random() * (window.innerHeight - 80);
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+
+        chaseCount++;
+        if (chaseCount > 3) {
+            hint.textContent = "I see you trying 👀";
+        }
+    }
+
+    // NO button behavior
+    noBtn.addEventListener("mouseover", () => {
+        hint.textContent = "Wrong button 😈";
+        moveButton(noBtn);
+    });
+
+    // YES button behavior
+    yesBtn.addEventListener("mouseover", () => {
+        if (yesCanMove) {
+            hint.textContent = "Too slow 😜";
+            moveButton(yesBtn);
+        }
+    });
+
+    // After 10 seconds YES holds position
+    setTimeout(() => {
+        yesCanMove = false;
+        hint.textContent = "Stop playing and click YES ❤️";
+    }, 10000);
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+        noBtn.style.display = "none";
+        yesBtn.style.display = "none";
+        hint.style.display = "none";
+        message.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
